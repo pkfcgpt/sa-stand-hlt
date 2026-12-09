@@ -1,0 +1,142 @@
+{
+  "domain": {
+    "name": "Медицинское приложение",
+    "title": "медицинское приложение: результаты, запись к врачу, напоминания",
+    "partner": "внешние сервисы (лаборатория, страховая, уведомления)",
+    "service_roles": [
+      "support"
+    ]
+  },
+  "users": [
+    {
+      "login": "patient_a",
+      "name": "Анна — пациент, участник пилота",
+      "roles": [
+        "patient"
+      ],
+      "pilot": true
+    },
+    {
+      "login": "patient_b",
+      "name": "Борис — пациент",
+      "roles": [
+        "patient"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "doctor",
+      "name": "Дина — врач",
+      "roles": [
+        "doctor"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "insurer",
+      "name": "Игорь — оператор страховой",
+      "roles": [
+        "insurer"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "trusted",
+      "name": "Татьяна — доверенное лицо",
+      "roles": [
+        "trusted"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "support",
+      "name": "Сергей — оператор поддержки",
+      "roles": [
+        "support"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "system",
+      "name": "Система",
+      "roles": [
+        "system"
+      ],
+      "pilot": false
+    }
+  ],
+  "items": [
+    {
+      "id": "SAMPLE-1",
+      "scenario": "sample-request",
+      "owner": "patient_a",
+      "title": "Образец: заявка на справку (в пилоте)",
+      "state": "NEW",
+      "pilot": true,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "SAMPLE-2",
+      "scenario": "sample-request",
+      "owner": "patient_b",
+      "title": "Образец: заявка на справку (не в пилоте)",
+      "state": "NEW",
+      "pilot": false,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "LR-101",
+      "scenario": "lab-results",
+      "owner": "patient_a",
+      "title": "Результат лабораторного исследования № 4417 от 12 ноября (учебные данные)",
+      "state": "RECEIVED",
+      "pilot": true
+    },
+    {
+      "id": "LR-102",
+      "scenario": "lab-results",
+      "owner": "patient_b",
+      "title": "Результат лабораторного исследования № 4420 от 13 ноября (учебные данные)",
+      "state": "RECEIVED",
+      "pilot": false
+    },
+    {
+      "id": "BK-201",
+      "scenario": "insurance-booking",
+      "owner": "patient_a",
+      "title": "Запись к терапевту, четверг 10:30; слот удерживается 15 минут",
+      "state": "SLOT_HELD",
+      "pilot": true,
+      "ttl_min": 15
+    },
+    {
+      "id": "BK-202",
+      "scenario": "insurance-booking",
+      "owner": "patient_b",
+      "title": "Запись на УЗИ, пятница 16:00; слот удерживается 15 минут",
+      "state": "SLOT_HELD",
+      "pilot": false,
+      "ttl_min": 15
+    },
+    {
+      "id": "MD-301",
+      "scenario": "medication",
+      "owner": "patient_a",
+      "title": "Напоминание о приёме препарата в 08:00; сообщения доверенному лицу разрешены",
+      "state": "SCHEDULED",
+      "pilot": true,
+      "consent": "ACTIVE"
+    },
+    {
+      "id": "MD-302",
+      "scenario": "medication",
+      "owner": "patient_b",
+      "title": "Напоминание о приёме препарата в 21:00; согласие на сообщения отозвано",
+      "state": "SCHEDULED",
+      "pilot": false,
+      "consent": "REVOKED"
+    }
+  ]
+}
