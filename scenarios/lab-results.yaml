@@ -1,0 +1,22 @@
+# Заготовка сценария «Результаты анализов в приложении» (HLT-01…HLT-04).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: lab-results
+title: Результаты анализов в приложении
+feature_flag: FEATURE_LAB_RESULTS        # off | pilot | on
+entity: lab_result
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: RECEIVED → PUBLISHED → SHARED → REVOKED
+states: [RECEIVED, PUBLISHED]
+initial: RECEIVED
+actions:
+  publish:                         # готовое действие: не переименовывайте его
+    from: [RECEIVED]
+    to: PUBLISHED
+    roles: [system]
+    calls: lab.fetch                # обращение к внешней системе
+    on_fail: RECEIVED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [publish]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

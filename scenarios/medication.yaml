@@ -1,0 +1,22 @@
+# Заготовка сценария «Контроль приёма назначенных препаратов» (HLT-09…HLT-12).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: medication
+title: Контроль приёма назначенных препаратов
+feature_flag: FEATURE_MEDICATION        # off | pilot | on
+entity: reminder
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: SCHEDULED → REMINDED → TAKEN | MISSED; согласие на сообщения доверенному лицу: ACTIVE → REVOKED
+states: [SCHEDULED, REMINDED]
+initial: SCHEDULED
+actions:
+  remind:                         # готовое действие: не переименовывайте его
+    from: [SCHEDULED]
+    to: REMINDED
+    roles: [system]
+    calls: push.send                # обращение к внешней системе
+    on_fail: SCHEDULED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [remind]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

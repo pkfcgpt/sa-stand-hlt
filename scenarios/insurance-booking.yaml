@@ -1,0 +1,22 @@
+# Заготовка сценария «Запись к врачу через страховую» (HLT-05…HLT-08).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: insurance-booking
+title: Запись к врачу через страховую
+feature_flag: FEATURE_INSURANCE_BOOKING        # off | pilot | on
+entity: booking
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: SLOT_HELD → COVERAGE_CHECK → CONFIRMED | WAITING_GUARANTEE | DECLINED | SLOT_EXPIRED
+states: [SLOT_HELD, COVERAGE_CHECK]
+initial: SLOT_HELD
+actions:
+  check_coverage:                         # готовое действие: не переименовывайте его
+    from: [SLOT_HELD]
+    to: COVERAGE_CHECK
+    roles: [owner]
+    calls: insurer.coverage                # обращение к внешней системе
+    on_fail: SLOT_HELD               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [check_coverage]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.
